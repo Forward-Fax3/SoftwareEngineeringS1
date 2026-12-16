@@ -9,7 +9,8 @@ COPY Src/Web/Web.csproj .
 RUN dotnet restore
 
 COPY Src/Web/ .
-RUN dotnet publish -c Release -o /app --no-restore
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish -c $BUILD_CONFIGURATION -o /app --no-restore
 
 # ---------- runtime stage ----------
 FROM nginx:alpine AS final

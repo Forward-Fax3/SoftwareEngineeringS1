@@ -36,14 +36,17 @@ else
             </tbody>
         </table>
     </div>
-    <button class="btn btn-primary" @onclick="OnInitializedAsync">update weather</button>
+    <button class="btn btn-primary" @onclick="LoadForecasts">update weather</button>
 }
 
 @code {
     private WeatherForecast[]? g_forecasts;
 
-    protected override async Task OnInitializedAsync()
+    protected override Task OnInitializedAsync() => LoadForecasts();
+
+    private async Task LoadForecasts()
     {
+        g_forecasts = null;
         g_forecasts = await Http.GetFromJsonAsync<WeatherForecast[]>("api/weatherforecast");
     }
 

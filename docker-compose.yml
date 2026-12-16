@@ -4,11 +4,13 @@ services:
       context: .
       dockerfile: Src/API/Dockerfile
       target: final
+      args:
+        BUILD_CONFIGURATION: ${BUILD_CONFIGURATION:-Release}
     ports:
-      - "8000:8080"            # host:container
+      - "127.0.0.1:${API_PORT:-8000}:8080"
     environment:
-      ASPNETCORE_ENVIRONMENT: Production
-      ConnectionStrings__Default: "Host=db;Database=app;Username=app;Password=${DB_PASSWORD}"
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCOREENV:-Production}
+      ConnectionStrings__Default: "Host=db;Database=app;Username=app;Password=${DB_PASSWORD:?Set DB_PASSWORD in .env}"
     depends_on:
       db:
         condition: service_healthy
@@ -18,8 +20,12 @@ services:
     build:
       context: .
       dockerfile: Src/Web/Dockerfile
+      args:
+        BUILD_CONFIGURATION: ${BUILD_CONFIGURATION:-Release}
     ports:
-      - "8080:80"              # host:container
+      - "${WEB_PORT:-8080}:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: ${ASPNETCOREENV:-Production}
     depends_on:
       - api
     restart: unless-stopped
@@ -33,7 +39,7 @@ services:
     volumes:
       - dbdata:/var/lib/postgresql/data
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app -d app"]
       interval: 5s

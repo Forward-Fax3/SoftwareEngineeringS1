@@ -17,7 +17,8 @@ COPY Src/API/TestApi.csproj .
 RUN dotnet restore -a $TARGETARCH
 
 COPY Src/API/ .
-RUN dotnet publish -a $TARGETARCH -c Release -o /app --no-restore
+ARG BUILD_CONFIGURATION=Release
+RUN dotnet publish -a $TARGETARCH -c $BUILD_CONFIGURATION -o /app --no-restore
 
 # ---------- runtime stage ----------
 FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS final
