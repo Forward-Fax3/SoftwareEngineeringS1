@@ -1,0 +1,55 @@
+# --- .NET build output ---
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa]rtifacts/
+publish/
+*.nupkg
+*.snupkg
+TestResults/
+coverage*/
+*.trx
+*.coverage
+*.coveragexml
+
+# --- Secrets & local config ---
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+*.pfx
+*.key
+secrets.json
+
+# --- Docker / local data ---
+# Bind-mounted database data, if you mount Postgres to a local folder
+/data/
+/pgdata/
+docker-compose.override.yml
+
+# --- IDEs / editors ---
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.user
+*.suo
+*.swp
+*~
+
+# --- OS junk ---
+.DS_Store
+Thumbs.db
+
+# --- Logs ---
+*.log
+logs/
+
+# --- Submission zip ---
+*.zip
